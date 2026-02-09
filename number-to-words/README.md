@@ -51,7 +51,8 @@ The optimized files will be in the `dist` folder.
 
 ## Examples
 
-- Input: `123` → Output: `One Hundred Twenty Three`
-- Input: `1000` → Output: `One Thousand`
-- Input: `123.45` → Output: `One Hundred Twenty Three Point Four Five`
-- Input: `-50` → Output: `Minus Fifty`
+- Input: `123` → Output: `One Hundred Twenty Three Rupees Only`
+- Input: `1000` → Output: `One Thousand Rupees Only`
+- Input: `123.45` → Output: `One Hundred Twenty Three Rupees and Forty Five Cents Only`
+- Input: `50.5` → Output: `Fifty Rupees and Fifty Cents Only`
+- Input: `-50` → Output: `Minus Fifty Rupees Only`

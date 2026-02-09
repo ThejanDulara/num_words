@@ -11,7 +11,7 @@ function App() {
     const n = parseFloat(num)
     if (isNaN(n)) return 'Invalid number'
 
-    if (n === 0) return 'Zero'
+    if (n === 0) return 'Zero Rupees Only.'
 
     const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine']
     const teens = ['Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen']
@@ -66,18 +66,23 @@ function App() {
     const absNum = Math.abs(n)
     const [integerPart, decimalPart] = absNum.toString().split('.')
 
-    let result = convertWholeNumber(parseInt(integerPart))
+    let result = ''
+    
+    if (isNegative) {
+      result = 'Minus '
+    }
+
+    result += convertWholeNumber(parseInt(integerPart)) + ' Rupees'
     
     if (decimalPart) {
-      result += ' Point'
-      for (let digit of decimalPart) {
-        result += ' ' + ones[parseInt(digit)]
+      // Convert decimal part to cents (limit to 2 digits)
+      const centsValue = parseInt(decimalPart.padEnd(2, '0').substring(0, 2))
+      if (centsValue > 0) {
+        result += ' and ' + convertWholeNumber(centsValue) + ' Cents'
       }
     }
 
-    if (isNegative) {
-      result = 'Minus ' + result
-    }
+    result += ' Only.'
 
     return result
   }
